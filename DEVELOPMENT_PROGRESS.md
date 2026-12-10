@@ -4,11 +4,20 @@ Last updated: 2026-12-10
 
 ## Summary
 
-The core application works end to end locally: real searches across public sources, company directory, opportunity details,
-saving, the application tracker, the resume library, dashboard, history and saved searches, and monitoring. It's tested
-(backend unit and API tests on SQLite and PostgreSQL, plus Playwright end-to-end tests on desktop and mobile). Deployment configuration for
-Vercel, Render, Supabase and GitHub Actions is ready. **The app has not been deployed yet**, because that needs the owner's own Supabase, Render and
-Vercel accounts (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+Job Radar now runs **entirely on GitHub**:
+
+* the app is a static site on GitHub Pages;
+* searches run from the browser straight to the job boards' public APIs;
+* data lives in the browser's IndexedDB, and syncs between devices through a private GitHub repository the owner creates;
+* a daily GitHub Actions workflow refreshes saved searches and can send e-mail.
+
+The original FastAPI + PostgreSQL server version is still in `backend/`, and it is used when `NEXT_PUBLIC_API_URL` is set at build
+time. Both versions have the same features and are tested (see below).
+
+**Deployment status:** the code is merged into `main`, and the *Deploy to GitHub Pages* workflow is in place. GitHub Pages must be
+switched on **once** by the owner (Settings → Pages → Source: *GitHub Actions*). The build agent had no permission to do that, so
+the first deploy run failed with "Pages not enabled". After that, re-run the workflow; the app will then be at
+https://devamittran-m.github.io/jobradar/.
 
 ## Features
 
@@ -75,13 +84,14 @@ Details: [docs/SOURCES.md](docs/SOURCES.md).
 
 | Suite | Command | Result |
 |---|---|---|
-| Backend unit, adapter and API tests (23) on SQLite | `cd backend && .venv/bin/python -m pytest -q` | ✅ 23 passed |
-| Same suite on PostgreSQL 16 | `TEST_DATABASE_URL=postgresql://… pytest -q` | ✅ 23 passed |
-| Alembic migration on PostgreSQL 16, plus `alembic check` | `alembic upgrade head && alembic check` | ✅ No drift |
-| Frontend type check and production build | `npm run typecheck && npm run build` | ✅ |
-| Playwright E2E, full workflow (desktop) | `npm run test:e2e` | ✅ Passed against live sources |
-| Playwright: navigation of every page, manual application, mobile layout | (same) | ✅ Passed |
-| Persistence after a backend restart | manual check | ✅ Metrics, applications and resumes unchanged |
+| Browser version, Playwright E2E full workflow (desktop): search *Product Analyst* live from the browser → open → company → save + shortlist → track → upload resume → link → Applied → follow-up → dashboard → tracker views | `npm run build && npm run test:e2e` | ✅ Passed against live sources |
+| Browser version: every page loads, manual application, save via clip page / bookmarklet / "Also search on", mobile layout | (same) | ✅ Passed |
+| Two-device sync (new records, newest edit wins, status kept, deletions, convergence) against a simulated GitHub API | `npm run test:sync` | ✅ 7/7 |
+| Daily monitor in Node (as GitHub Actions runs it), saved search *Business Analyst* | `tsx scripts/monitor.ts` logic | ✅ 140 new results, incl. 64 from Himalayas |
+| Data persists across full page reloads | E2E + manual | ✅ |
+| Server version: backend unit, adapter and API tests on SQLite and PostgreSQL 16 | `pytest -q` | ✅ 23 passed |
+| Server version: Playwright E2E | `E2E_MODE=server npm run test:e2e` | ✅ 5 passed |
+| Type check and static build; GitHub CI (backend tests, typecheck, build, sync test) | `.github/workflows/ci.yml` | ✅ |
 
 The backend tests cover role expansion, classification, HTML sanitization, ATS URL detection, adapters (Greenhouse, Lever and Ashby with
 mocked HTTP, failure reporting, URL validation), a full search run (with a failing board reported as *partial*), re-run
@@ -97,16 +107,19 @@ Live sample searches during development: *Product Analyst* returned 62 unique re
 
 ## Deployment status
 
-- ❌ **Not deployed.** No Supabase, Render or Vercel accounts were available to the build agent.
-- ✅ Prepared: `render.yaml` (Render Blueprint), `frontend/vercel.json`, `.github/workflows/monitoring.yml` (daily monitoring),
-  `.github/workflows/ci.yml` (tests and build), `.env.example` files, pooler-compatible PostgreSQL settings, and a Supabase Storage backend.
-- Step-by-step guide: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- ✅ Merged into `main`. CI passes.
+- ⏳ **GitHub Pages:** the owner needs to switch Pages on once (Settings → Pages → Source: **GitHub Actions**), then re-run
+  *Actions → Deploy to GitHub Pages*. The build agent's GitHub access could not change repository settings.
+- ✅ Prepared: `.github/workflows/pages.yml` (deploy) and `.github/workflows/monitor-pages.yml` (daily monitor; it does nothing
+  until the `DATA_REPO` secret is set).
+- Optional server version: `render.yaml`, `frontend/vercel.json`, `.github/workflows/monitoring-server.yml`, and
+  [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Remaining blockers and next steps (owner action needed)
+## Remaining steps (owner action needed)
 
-1. Merge the development branch into `main` (GitHub Actions schedules only run on the default branch).
-2. Create a Supabase project and a private `resumes` bucket, then copy the Session-pooler `DATABASE_URL`, the project URL and the secret key.
-3. Deploy the backend on Render from `render.yaml` and enter those values.
-4. Deploy `frontend/` on Vercel with `NEXT_PUBLIC_API_URL`, then set `CORS_ORIGINS` on Render to the Vercel URL.
-5. Add the `JOB_RADAR_API_URL` and `JOB_RADAR_CRON_SECRET` repository secrets for daily monitoring.
-6. Optional: a Brave or Tavily key for wider discovery, and SMTP for e-mail notifications.
+1. Switch GitHub Pages on (above), then open https://devamittran-m.github.io/jobradar/.
+2. Optional, recommended: create the private `jobradar-data` repository and a fine-grained token, then connect them in Settings on
+   each device ([docs/GITHUB_PAGES.md](docs/GITHUB_PAGES.md)).
+3. Optional: add the `DATA_REPO` and `DATA_REPO_TOKEN` secrets (plus SMTP secrets for e-mail) for daily monitoring while the app is
+   closed.
+4. Optional: drag **Save to Job Radar** to the bookmarks bar, or install the app on Android to share jobs into it.

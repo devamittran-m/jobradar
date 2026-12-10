@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Bookmark, BookmarkCheck, ExternalLink, KanbanSquare, Check } from "lucide-react";
 import { api, del, post, type Opportunity } from "@/lib/api";
+import { appUrl } from "@/lib/base-path";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export function TrackButton({ opp, onChange, size = "sm", label = "Add to tracke
   if (opp.application_id) {
     return (
       <Button variant="soft" size={size} asChild>
-        <Link href={`/applications/${opp.application_id}`} onClick={(e) => e.stopPropagation()}>
+        <Link href={`/application/?id=${opp.application_id}`} onClick={(e) => e.stopPropagation()}>
           <Check /> Tracked
         </Link>
       </Button>
@@ -63,7 +64,7 @@ export function TrackButton({ opp, onChange, size = "sm", label = "Add to tracke
     try {
       const app = await post<{ id: number }>("/applications", { opportunity_id: opp.id, status: "saved" });
       onChange?.({ application_id: app.id, is_saved: true });
-      toast.success("Added to My Applications", { action: { label: "Open", onClick: () => (window.location.href = `/applications/${app.id}`) } });
+      toast.success("Added to My Applications", { action: { label: "Open", onClick: () => (window.location.href = appUrl(`/application/?id=${app.id}`)) } });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
     } finally {

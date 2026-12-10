@@ -92,7 +92,7 @@ export default function CompaniesPage() {
       {data && data.items.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((c) => (
-            <Link key={c.id} href={`/companies/${c.id}`} className="flex flex-col gap-3 rounded-xl border bg-card p-4 transition-shadow hover:shadow-md" data-testid="company-card">
+            <Link key={c.id} href={`/company/?id=${c.id}`} className="flex flex-col gap-3 rounded-xl border bg-card p-4 transition-shadow hover:shadow-md" data-testid="company-card">
               <div className="flex items-start gap-3">
                 <CompanyLogo name={c.name} src={c.logo_url} />
                 <div className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ function AddCompanyDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
       const c = await post<Company>("/companies", { ...form, is_tracked: true, auto_detect_board: true });
       toast.success(`${c.name} added`, { description: c.ats_platform ? `Careers board found on ${sourceLabel(c.ats_platform)}.` : "No supported careers board was detected — you can add the careers URL later." });
       onOpenChange(false);
-      router.push(`/companies/${c.id}`);
+      router.push(`/company/?id=${c.id}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
     } finally {

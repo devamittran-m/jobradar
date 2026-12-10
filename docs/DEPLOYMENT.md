@@ -1,4 +1,10 @@
-# Deploying Job Radar (beginner guide)
+# Deploying the optional server version of Job Radar (beginner guide)
+
+> **You don't need this to use Job Radar.** The normal version runs on GitHub Pages with only your GitHub account; see
+> [GITHUB_PAGES.md](GITHUB_PAGES.md). Use this guide only if you want the FastAPI + PostgreSQL server version, for example so
+> that searches keep running on a server after you close the tab.
+>
+> Build the web app with `NEXT_PUBLIC_API_URL` set to your API address; without it, the web app runs in browser-only mode.
 
 When you're done you'll have:
 

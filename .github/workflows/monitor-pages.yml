@@ -1,0 +1,56 @@
+name: Daily monitoring (GitHub Pages version)
+
+# Refreshes your auto-refresh saved searches and tracked companies once a day, even when the app is closed,
+# saves the results to your private data repository and (optionally) e-mails you a summary.
+#
+# Repository secrets (Settings → Secrets and variables → Actions → New repository secret):
+#   DATA_REPO         required  e.g. your-username/jobradar-data   (the private repo you connected in Settings → Sync)
+#   DATA_REPO_TOKEN   required  a fine-grained token with Contents: Read and write on that repo
+#   NOTIFY_EMAIL_TO, SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM   optional e-mail alerts
+# Without DATA_REPO the job simply does nothing.
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02:17 UTC daily (07:47 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Skip when not configured
+        id: cfg
+        working-directory: .
+        env:
+          DATA_REPO: ${{ secrets.DATA_REPO }}
+        run: |
+          if [ -z "$DATA_REPO" ]; then echo "DATA_REPO secret not set; nothing to do."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - if: steps.cfg.outputs.skip != 'true'
+        run: npm ci
+      - name: Run monitoring
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          DATA_REPO: ${{ secrets.DATA_REPO }}
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          NOTIFY_EMAIL_TO: ${{ secrets.NOTIFY_EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: npx tsx scripts/monitor.ts

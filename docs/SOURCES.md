@@ -1,5 +1,15 @@
 # Opportunity sources
 
+> **Two implementations, same behaviour.** The browser/GitHub version uses TypeScript adapters in
+> `frontend/src/lib/local/sources.ts`. The browser calls each source's public API directly, and every source listed below
+> allows it (`Access-Control-Allow-Origin: *`), except **Himalayas**, which browsers can't reach. Himalayas is therefore searched
+> only by the daily GitHub Actions monitor and by the server version; in the browser it shows as *Not configured*. The server
+> version uses the Python adapters in `backend/app/sources/` described below.
+>
+> LinkedIn, Naukri, Internshala, Indeed, Foundit, Wellfound, Unstop and AICTE are never accessed automatically. Each search
+> offers **Also search on…** links to them, and the **Save to Job Radar** bookmarklet / share target copies a job you are viewing
+> into your tracker ([GITHUB_PAGES.md](GITHUB_PAGES.md#4-jobs-from-linkedin-naukri-internshala-and-other-sites)).
+
 Every source is an independent adapter in `backend/app/sources/` that implements the same interface
 (`app/sources/base.py → SourceAdapter`):
 

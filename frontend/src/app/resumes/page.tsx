@@ -88,7 +88,7 @@ function DocList({ kind }: { kind: "resumes" | "cover-letters" }) {
                 <div className="mt-2 space-y-1.5">
                   {usage[d.id].length === 0 && <p className="text-xs text-muted-foreground">Not used yet.</p>}
                   {usage[d.id].map((a) => (
-                    <Link key={a.id} href={`/applications/${a.id}`} className="flex items-center justify-between gap-2 rounded-md bg-muted/60 px-2 py-1.5 text-xs hover:bg-muted">
+                    <Link key={a.id} href={`/application/?id=${a.id}`} className="flex items-center justify-between gap-2 rounded-md bg-muted/60 px-2 py-1.5 text-xs hover:bg-muted">
                       <span className="truncate">{a.job_title} · {a.company_name}</span>
                       <StatusBadge status={a.status} />
                     </Link>

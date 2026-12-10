@@ -85,7 +85,7 @@ async def refresh_company(company_id: int, client=None) -> CompanyCheck:
         db.add(check)
         if tracked and new_titles and had_successful_check:
             preview = ", ".join(new_titles[:5]) + (f" and {len(new_titles) - 5} more" if len(new_titles) > 5 else "")
-            notify(db, "company_new_jobs", f"{len(new_titles)} new opening(s) at {name}", preview, f"/companies/{company_id}")
+            notify(db, "company_new_jobs", f"{len(new_titles)} new opening(s) at {name}", preview, f"/company/?id={company_id}")
         db.flush()
         db.expunge(check)
         return check

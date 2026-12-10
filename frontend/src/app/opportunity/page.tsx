@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
 import {
   ArrowLeft, Building2, ExternalLink, Globe, MapPin, Briefcase, GraduationCap, Banknote, CalendarDays, Clock, ShieldCheck,
@@ -57,9 +57,9 @@ function UrlRow({ label, url, ok, help }: { label: string; url: string | null; o
   );
 }
 
-export default function OpportunityPage() {
-  const { id } = useParams<{ id: string }>();
-  const { data, error, loading, reload, setData } = useApi<OpportunityDetail>(`/opportunities/${id}`);
+function OpportunityPageInner() {
+  const id = useSearchParams().get("id") ?? "";
+  const { data, error, loading, reload, setData } = useApi<OpportunityDetail>(id ? `/opportunities/${id}` : null);
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   useEffect(() => setNotes(data?.notes ?? ""), [data?.notes]);
@@ -106,7 +106,7 @@ export default function OpportunityPage() {
             <h1 className="text-xl font-semibold leading-tight tracking-tight sm:text-2xl" data-testid="opportunity-title">{o.title}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               {o.company_id ? (
-                <Link href={`/companies/${o.company_id}`} className="font-medium text-foreground hover:text-primary hover:underline" data-testid="company-link">
+                <Link href={`/company/?id=${o.company_id}`} className="font-medium text-foreground hover:text-primary hover:underline" data-testid="company-link">
                   {o.company_name}
                 </Link>
               ) : (
@@ -257,7 +257,7 @@ export default function OpportunityPage() {
                   <p className="text-xs text-muted-foreground">{o.company.active_vacancies} active opening{o.company.active_vacancies === 1 ? "" : "s"}{o.company.industry ? ` · ${o.company.industry}` : ""}</p>
                 </div>
                 <Button variant="outline" size="sm" asChild>
-                  <Link href={`/companies/${o.company.id}`}><Building2 /> Profile</Link>
+                  <Link href={`/company/?id=${o.company.id}`}><Building2 /> Profile</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -286,3 +286,11 @@ export default function OpportunityPage() {
   );
 }
 
+
+export default function OpportunityPage() {
+  return (
+    <Suspense fallback={null}>
+      <OpportunityPageInner />
+    </Suspense>
+  );
+}

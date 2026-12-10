@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ArrowLeft, ExternalLink, Trash2, Plus, CalendarClock, CheckCircle2, Circle, FileText, Upload, Building2, Eye } from "lucide-react";
 import { api, del, downloadFile, patch, post, type ApplicationDetail, type DocumentItem } from "@/lib/api";
@@ -29,10 +29,10 @@ const toForm = (a: ApplicationDetail): Form => ({
   offer_details: a.offer_details ?? "", notes: a.notes ?? "",
 });
 
-export default function ApplicationPage() {
-  const { id } = useParams<{ id: string }>();
+function ApplicationPageInner() {
+  const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
-  const { data: a, error, loading, reload, setData } = useApi<ApplicationDetail>(`/applications/${id}`);
+  const { data: a, error, loading, reload, setData } = useApi<ApplicationDetail>(id ? `/applications/${id}` : null);
   const [form, setForm] = useState<Form>({});
   const [resumes, setResumes] = useState<DocumentItem[]>([]);
   const [letters, setLetters] = useState<DocumentItem[]>([]);
@@ -103,7 +103,7 @@ export default function ApplicationPage() {
           <div className="min-w-0 flex-1">
             <h1 className="text-xl font-semibold tracking-tight sm:text-2xl" data-testid="application-title">{a.job_title}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              {a.company_id ? <Link href={`/companies/${a.company_id}`} className="font-medium text-foreground hover:underline">{a.company_name}</Link> : <span className="font-medium text-foreground">{a.company_name}</span>}
+              {a.company_id ? <Link href={`/company/?id=${a.company_id}`} className="font-medium text-foreground hover:underline">{a.company_name}</Link> : <span className="font-medium text-foreground">{a.company_name}</span>}
               {a.location && <span>{a.location}</span>}
               <StatusBadge status={a.status} />
             </div>
@@ -111,7 +111,7 @@ export default function ApplicationPage() {
           <div className="flex flex-wrap gap-2">
             {a.apply_url && <Button asChild><a href={a.apply_url} target="_blank" rel="noopener noreferrer">Application page <ExternalLink /></a></Button>}
             {a.listing_url && a.listing_url !== a.apply_url && <Button variant="outline" asChild><a href={a.listing_url} target="_blank" rel="noopener noreferrer">Listing <ExternalLink /></a></Button>}
-            {a.opportunity_id && <Button variant="outline" asChild><Link href={`/opportunities/${a.opportunity_id}`}><Eye /> Opportunity</Link></Button>}
+            {a.opportunity_id && <Button variant="outline" asChild><Link href={`/opportunity/?id=${a.opportunity_id}`}><Eye /> Opportunity</Link></Button>}
           </div>
         </div>
         {/* Status stepper */}
@@ -264,7 +264,7 @@ export default function ApplicationPage() {
           <Card>
             <CardContent className="space-y-2 p-4 text-xs text-muted-foreground">
               <p>Added {formatDate(a.created_at)} · Updated {timeAgo(a.updated_at)}</p>
-              {a.company_id && <Link href={`/companies/${a.company_id}`} className="inline-flex items-center gap-1 text-primary hover:underline"><Building2 className="h-3.5 w-3.5" /> Company profile</Link>}
+              {a.company_id && <Link href={`/company/?id=${a.company_id}`} className="inline-flex items-center gap-1 text-primary hover:underline"><Building2 className="h-3.5 w-3.5" /> Company profile</Link>}
               <Button
                 variant="ghost"
                 size="sm"
@@ -350,5 +350,13 @@ function EventDialog({ open, onOpenChange, appId, onSaved }: { open: boolean; on
         </form>
       </DialogContent>
     </Dialog>
+  );
+}
+
+export default function ApplicationPage() {
+  return (
+    <Suspense fallback={null}>
+      <ApplicationPageInner />
+    </Suspense>
   );
 }

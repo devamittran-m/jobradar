@@ -20,12 +20,12 @@ export function OpportunityCard({ opp, onChange }: { opp: Opportunity; onChange?
       <div className="flex items-start gap-3">
         <CompanyLogo name={opp.company_name} src={opp.logo_url} />
         <div className="min-w-0 flex-1">
-          <Link href={`/opportunities/${opp.id}`} className="line-clamp-2 font-semibold leading-snug hover:text-primary after:absolute after:inset-0">
+          <Link href={`/opportunity/?id=${opp.id}`} className="line-clamp-2 font-semibold leading-snug hover:text-primary after:absolute after:inset-0">
             {opp.title}
           </Link>
           <div className="mt-0.5 text-sm text-muted-foreground">
             {opp.company_id ? (
-              <Link href={`/companies/${opp.company_id}`} className="relative z-10 hover:text-foreground hover:underline">
+              <Link href={`/company/?id=${opp.company_id}`} className="relative z-10 hover:text-foreground hover:underline">
                 {opp.company_name}
               </Link>
             ) : (
@@ -104,11 +104,11 @@ export function OpportunityTable({ items, onChange }: { items: Opportunity[]; on
           {items.map((o) => (
             <tr key={o.id} className="border-b last:border-0 hover:bg-muted/30" data-testid="opportunity-row">
               <td className="max-w-[22rem] px-4 py-2.5">
-                <Link href={`/opportunities/${o.id}`} className="line-clamp-1 font-medium hover:text-primary">
+                <Link href={`/opportunity/?id=${o.id}`} className="line-clamp-1 font-medium hover:text-primary">
                   {o.title}
                 </Link>
                 <div className="text-xs text-muted-foreground">
-                  {o.company_id ? <Link href={`/companies/${o.company_id}`} className="hover:underline">{o.company_name}</Link> : o.company_name}
+                  {o.company_id ? <Link href={`/company/?id=${o.company_id}`} className="hover:underline">{o.company_name}</Link> : o.company_name}
                   {o.is_new && <span className="ml-2 font-medium text-amber-600">New</span>}
                 </div>
               </td>

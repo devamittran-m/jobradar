@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000",
+    "start": "node scripts/serve-static.mjs",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "prebuild": "node scripts/gen-manifest.mjs",
+    "predev": "node scripts/gen-manifest.mjs",
+    "monitor": "tsx scripts/monitor.ts",
+    "test:sync": "tsx scripts/test-sync.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.4",
@@ -36,10 +40,14 @@
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "linkedom": "^0.18.15",
+    "nodemailer": "^10.6.6",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

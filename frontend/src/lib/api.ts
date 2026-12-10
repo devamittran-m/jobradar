@@ -5,7 +5,9 @@
  * If the backend requires an access token, it is kept in localStorage and sent as a Bearer header.
  */
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
+/** Browser mode: no server configured, the whole backend runs in this browser (GitHub Pages build). */
+export const LOCAL_MODE = !API_URL;
 const TOKEN_KEY = "jobradar.token";
 
 export function getToken() {
@@ -41,6 +43,18 @@ export function qs(params?: Params) {
 
 export async function api<T = unknown>(path: string, init: RequestInit & { params?: Params } = {}): Promise<T> {
   const { params, headers, ...rest } = init;
+  if (LOCAL_MODE) {
+    const { localRequest } = await import("./local");
+    const { LocalApiError } = await import("./local/router");
+    let body: unknown = rest.body ?? null;
+    if (typeof body === "string") body = body ? JSON.parse(body) : null;
+    try {
+      return (await localRequest(rest.method || "GET", `${path}${qs(params)}`, body)) as T;
+    } catch (e) {
+      if (e instanceof LocalApiError) throw new ApiError(e.status, e.message);
+      throw new ApiError(500, e instanceof Error ? e.message : String(e));
+    }
+  }
   const h = new Headers(headers);
   const token = getToken();
   if (token) h.set("Authorization", `Bearer ${token}`);
@@ -73,11 +87,26 @@ export const patch = <T,>(path: string, body: unknown) => api<T>(path, { method:
 export const put = <T,>(path: string, body: unknown) => api<T>(path, { method: "PUT", body: JSON.stringify(body) });
 export const del = <T = void,>(path: string) => api<T>(path, { method: "DELETE" });
 
-export async function downloadFile(path: string, filename: string, inline = false) {
+async function fetchBlob(path: string, inline: boolean): Promise<Blob> {
+  if (LOCAL_MODE) {
+    const { initLocal } = await import("./local");
+    const { db } = await import("./local/store");
+    const { getDocBlob } = await import("./local/sync");
+    await initLocal();
+    const id = Number(path.split("/").filter(Boolean)[1]);
+    const doc = db.docs[id];
+    const blob = doc ? await getDocBlob(doc) : null;
+    if (!blob) throw new ApiError(404, "File not available on this device. Connect sync in Settings to fetch it from your data repository.");
+    return blob;
+  }
   const token = getToken();
   const res = await fetch(`${API_URL}/api${path}${inline ? "?inline=true" : ""}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!res.ok) throw new ApiError(res.status, "Download failed");
-  const blob = await res.blob();
+  return res.blob();
+}
+
+export async function downloadFile(path: string, filename: string, inline = false) {
+  const blob = await fetchBlob(path, inline);
   const url = URL.createObjectURL(blob);
   if (inline) {
     window.open(url, "_blank", "noopener");

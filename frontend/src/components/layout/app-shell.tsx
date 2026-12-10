@@ -13,7 +13,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Button } from "@/components/ui/button";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
+  const raw = (usePathname() || "/").replace(/\/+$/, "") || "/";
+  const pathname = raw === "/company" ? "/companies" : raw === "/application" ? "/applications" : raw;
   return (
     <nav className="flex flex-col gap-0.5 px-3">
       {NAV.map(({ href, label, icon: Icon }) => {

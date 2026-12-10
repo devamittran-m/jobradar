@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Radar, Briefcase, Bookmark, Star, Send, ClipboardCheck, CalendarClock, Trophy, XCircle, ArrowRight, Building2, BellRing, Search } from "lucide-react";
 import { api, type Dashboard } from "@/lib/api";
+import { appUrl } from "@/lib/base-path";
 import { APPLICATION_STATUSES, statusColor, statusLabel, typeLabel } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,7 @@ export default function OverviewPage() {
             {m.unread_notifications ? ` · ${m.unread_notifications} unread notification${m.unread_notifications === 1 ? "" : "s"}` : ""}
           </p>
         </div>
-        <form className="flex w-full gap-2 sm:w-auto" onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget).get("q")?.toString().trim(); if (q) window.location.href = `/discover?q=${encodeURIComponent(q)}`; }}>
+        <form className="flex w-full gap-2 sm:w-auto" onSubmit={(e) => { e.preventDefault(); const q = new FormData(e.currentTarget).get("q")?.toString().trim(); if (q) window.location.href = appUrl(`/discover/?q=${encodeURIComponent(q)}`); }}>
           <div className="relative flex-1 sm:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input name="q" placeholder="Search a role…" className="h-10 w-full rounded-lg bg-white pl-9 pr-3 text-sm text-foreground outline-none" />
@@ -81,7 +82,7 @@ export default function OverviewPage() {
             ) : (
               <div className="divide-y">
                 {d.recent_applications.map((a) => (
-                  <Link key={a.id} href={`/applications/${a.id}`} className="flex items-center gap-3 py-2.5 hover:bg-muted/30">
+                  <Link key={a.id} href={`/application/?id=${a.id}`} className="flex items-center gap-3 py-2.5 hover:bg-muted/30">
                     <CompanyLogo name={a.company_name} className="h-9 w-9 text-xs" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{a.job_title}</p>
@@ -133,7 +134,7 @@ export default function OverviewPage() {
           <CardContent className="space-y-2">
             {d.upcoming_events.length === 0 && <p className="text-sm text-muted-foreground">Nothing scheduled.</p>}
             {d.upcoming_events.map((e) => (
-              <Link key={e.id} href={`/applications/${e.application_id}`} className="block rounded-lg border p-2.5 hover:bg-muted/30">
+              <Link key={e.id} href={`/application/?id=${e.application_id}`} className="block rounded-lg border p-2.5 hover:bg-muted/30">
                 <p className="text-sm font-medium">{e.title || `${e.kind[0].toUpperCase()}${e.kind.slice(1)}`} <span className="font-normal text-muted-foreground">· {e.company_name}</span></p>
                 <p className="text-xs text-muted-foreground">{formatDateTime(e.scheduled_at)} · {e.job_title}</p>
               </Link>
@@ -147,7 +148,7 @@ export default function OverviewPage() {
             {d.follow_ups_due.map((a) => {
               const overdue = a.follow_up_date && new Date(a.follow_up_date) < new Date(new Date().toDateString());
               return (
-                <Link key={a.id} href={`/applications/${a.id}`} className="flex items-center justify-between gap-2 rounded-lg border p-2.5 hover:bg-muted/30">
+                <Link key={a.id} href={`/application/?id=${a.id}`} className="flex items-center justify-between gap-2 rounded-lg border p-2.5 hover:bg-muted/30">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{a.job_title}</p>
                     <p className="truncate text-xs text-muted-foreground">{a.company_name}</p>
@@ -212,7 +213,7 @@ function OppList({ items }: { items: Dashboard["recent_saved"] }) {
   return (
     <div className="divide-y">
       {items.map((o) => (
-        <Link key={o.id} href={`/opportunities/${o.id}`} className="flex items-center gap-3 py-2.5 hover:bg-muted/30">
+        <Link key={o.id} href={`/opportunity/?id=${o.id}`} className="flex items-center gap-3 py-2.5 hover:bg-muted/30">
           <CompanyLogo name={o.company_name} src={o.logo_url} className="h-9 w-9 text-xs" />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{o.title}</p>

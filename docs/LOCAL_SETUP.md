@@ -1,21 +1,15 @@
 # Local setup
 
-Job Radar runs entirely on your computer with **no accounts or API keys**. It uses SQLite for data and a local folder for resumes.
+You don't have to install anything to use Job Radar: it runs online at https://devamittran-m.github.io/jobradar/.
+Run it locally only if you want to change the code or test it. Locally, it also needs **no accounts or API keys**.
 
 ## 1. Install the prerequisites (once)
 
 | Tool | Where | Notes |
 |---|---|---|
-| Git | https://git-scm.com/downloads | Default options are fine |
-| Python 3.11, 3.12 or 3.13 | https://www.python.org/downloads/ | **Windows: tick "Add python.exe to PATH"** in the installer |
+| Git | https://git-scm.com/downloads | The default options are fine |
 | Node.js 20 or newer (LTS) | https://nodejs.org | Includes `npm` |
-
-Check the installation in a new terminal (on Windows, use *Command Prompt* or *PowerShell*):
-
-```bat
-python --version
-node --version
-```
+| Python 3.11–3.13 | https://www.python.org/downloads/ | **Only for the optional server version.** On Windows, tick "Add python.exe to PATH" |
 
 ## 2. Get the code
 
@@ -24,83 +18,64 @@ git clone https://github.com/devamittran-m/jobradar.git
 cd jobradar
 ```
 
-## 3a. Windows: the easy way
+## 3. Start Job Radar (browser-only version, the same as the online app)
+
+Windows:
 
 ```bat
 scripts\setup-windows.bat
 scripts\start-windows.bat
 ```
 
-`setup-windows.bat` creates the Python virtual environment, installs the backend and frontend packages, and copies the
-example config files. `start-windows.bat` opens two windows, one for the API on port 8000 and one for the web app on port 3000,
-and then opens http://localhost:3000. To stop the app, close both windows.
+macOS / Linux: `./scripts/dev.sh`.
 
-## 3b. Windows: manual steps
+The manual steps are `cd frontend`, `npm install` and `npm run dev`. Then open **http://localhost:3000**.
 
-Terminal 1 (backend):
+Your data is stored in this browser, under `localhost:3000`, which is separate from the online app's data. To move data between
+them, connect both to the same sync repository, or use **Settings → Export / Import**.
 
-```bat
-cd backend
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\uvicorn app.main:app --port 8000
-```
-
-Terminal 2 (frontend):
-
-```bat
-cd frontend
-copy .env.example .env.local
-npm install
-npm run dev
-```
-
-Open **http://localhost:3000**.
-
-> If PowerShell blocks `.venv\Scripts\activate`, you don't need it: the commands above call the venv programs directly.
-
-## 3c. macOS / Linux
-
-```bash
-./scripts/dev.sh
-```
-
-Or run the same steps manually with `.venv/bin/...` in place of `.venv\Scripts\...`.
+To produce exactly what GitHub Pages serves: run `npm run build` (output in `frontend/out/`), then `npm start` to serve it on port 3000.
 
 ## 4. First use
 
 1. Open **Discover**, type `Product Analyst` and press Enter.
-2. Watch the per-source progress panel. Results appear while sources finish, usually within 20 to 40 seconds.
-3. Open a result, then **Save**, **Track**, upload a resume in **Resume Library**, and set the status to **Applied**.
+2. Watch the per-source progress panel. Results appear as each source finishes, usually within 20–40 seconds.
+3. Open a result, then **Save** it and **Add to tracker**. Upload a resume in **Resume Library**, and set the status to **Applied**.
 
-Your data is stored in `backend/jobradar.db` and resumes in `backend/uploads/`. Both are git-ignored. To start fresh, stop the
-backend and delete both.
+## Optional: the server version (FastAPI + SQLite/PostgreSQL)
 
-## Optional configuration
+```bat
+scripts\setup-server-windows.bat
+scripts\start-server-windows.bat
+```
 
-Copy `.env.example` to `backend/.env` and fill in only what you need, such as a Brave or Tavily key for web search, or SMTP for
-e-mail. Restart the backend after making changes. Never commit `.env`.
+On macOS / Linux, run `./scripts/dev-server.sh`.
+
+These scripts start the API on port 8000 and the web app with `NEXT_PUBLIC_API_URL=http://localhost:8000`. Data goes in
+`backend/jobradar.db` and resumes in `backend/uploads/`. Optional settings, such as Brave or Tavily search keys and SMTP, are
+read from `backend/.env`; copy it from `.env.example`. Never commit `.env`.
 
 ## Running the tests
 
 ```bash
-# Backend (from backend/). Install the test tools first:
-.venv/bin/pip install -r requirements-dev.txt        # Windows: .venv\Scripts\pip ...
-.venv/bin/python -m pytest -q
-# To run against PostgreSQL instead of a temporary SQLite file:
-TEST_DATABASE_URL=postgresql://user:pass@localhost:5432/jobradar_test .venv/bin/python -m pytest -q
-
-# Frontend end-to-end (from frontend/). This starts both servers itself and uses real job sources, so it needs internet:
-npm run build
+cd frontend
 npx playwright install chromium   # first time only
-npm run test:e2e
+npm run build                      # browser version
+npm run test:e2e                   # full workflow with real live search, desktop + mobile (needs internet)
+npm run test:sync                  # two-device sync against a simulated GitHub API
+
+# Server version
+cd backend
+.venv/bin/pip install -r requirements-dev.txt        # Windows: .venv\Scripts\pip ...
+.venv/bin/python -m pytest -q                         # TEST_DATABASE_URL=postgresql://... to use PostgreSQL
+cd ../frontend && NEXT_PUBLIC_API_URL=http://localhost:8000 npm run build && E2E_MODE=server npm run test:e2e
 ```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| Pages show "Cannot reach the Job Radar backend…" | Make sure the backend window is running on port 8000 and `frontend/.env.local` has `NEXT_PUBLIC_API_URL=http://localhost:8000` |
-| `python` is not recognised (Windows) | Reinstall Python with "Add to PATH" ticked, or use `py -3.12` in place of `python` |
-| Port already in use | Close the other program, or run uvicorn with `--port 8001` and update `NEXT_PUBLIC_API_URL` to match |
-| A source shows "failed" | It's usually a temporary network issue or rate limit at that site. The other sources still work, so retry later |
+| A source shows "failed" | Usually a temporary network problem or a rate limit at that site (for example Workable's *HTTP 429*). The other sources still work. Try again later |
+| Sync says the token was rejected | The token expired or is for a different repository. Create a new fine-grained token with **Contents: Read and write** on your data repository (see [GITHUB_PAGES.md](GITHUB_PAGES.md)) |
+| "Cannot reach the Job Radar backend…" | Only in the server version: start the backend on port 8000 |
+| Port 3000 already in use | Close the other program, or run `npx next dev -p 3001` |

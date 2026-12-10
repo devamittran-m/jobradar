@@ -32,7 +32,7 @@ export function NewApplicationDialog({ open, onOpenChange, onCreated }: { open: 
       toast.success("Application added");
       onOpenChange(false);
       onCreated?.();
-      router.push(`/applications/${app.id}`);
+      router.push(`/application/?id=${app.id}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed");
     } finally {

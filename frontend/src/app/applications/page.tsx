@@ -173,7 +173,7 @@ function Board({ apps, onMove }: { apps: Application[]; onMove: (a: Application,
                   className={cn("cursor-grab rounded-lg border bg-card p-2.5 shadow-xs active:cursor-grabbing", dragId === a.id && "opacity-50")}
                   data-testid="kanban-card"
                 >
-                  <Link href={`/applications/${a.id}`} className="line-clamp-2 text-sm font-medium leading-snug hover:text-primary">{a.job_title}</Link>
+                  <Link href={`/application/?id=${a.id}`} className="line-clamp-2 text-sm font-medium leading-snug hover:text-primary">{a.job_title}</Link>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">{a.company_name}</p>
                   <div className="mt-2 flex flex-wrap gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
                     {a.date_applied && <span>Applied {formatDate(a.date_applied, { day: "numeric", month: "short" })}</span>}
@@ -216,7 +216,7 @@ function AppTable({ apps, onMove }: { apps: Application[]; onMove: (a: Applicati
                 <div className="flex items-center gap-2.5">
                   <CompanyLogo name={a.company_name} className="h-8 w-8 text-xs" />
                   <div className="min-w-0">
-                    <Link href={`/applications/${a.id}`} className="line-clamp-1 font-medium hover:text-primary">{a.job_title}</Link>
+                    <Link href={`/application/?id=${a.id}`} className="line-clamp-1 font-medium hover:text-primary">{a.job_title}</Link>
                     <p className="text-xs text-muted-foreground">{a.company_name}</p>
                   </div>
                 </div>
@@ -297,7 +297,7 @@ function CalendarView() {
                 <div className={cn("mb-1 flex h-5 w-5 items-center justify-center rounded-full text-[11px]", k === today && "bg-primary font-semibold text-white")}>{d.getDate()}</div>
                 <div className="flex flex-col gap-0.5">
                   {list.slice(0, 3).map((it, i) => (
-                    <Link key={i} href={it.application_id ? `/applications/${it.application_id}` : `/opportunities/${it.opportunity_id}`} className={cn("truncate rounded px-1 py-0.5 text-[10px] font-medium sm:text-[11px]", KIND_STYLE[it.kind], it.completed && "line-through opacity-60")} title={`${it.title} — ${it.company_name ?? ""}`}>
+                    <Link key={i} href={it.application_id ? `/application/?id=${it.application_id}` : `/opportunity/?id=${it.opportunity_id}`} className={cn("truncate rounded px-1 py-0.5 text-[10px] font-medium sm:text-[11px]", KIND_STYLE[it.kind], it.completed && "line-through opacity-60")} title={`${it.title} — ${it.company_name ?? ""}`}>
                       {it.company_name ?? it.title}
                     </Link>
                   ))}
@@ -318,7 +318,7 @@ function CalendarView() {
         {upcoming.length === 0 && <p className="text-sm text-muted-foreground">Nothing scheduled. Add interviews, assessments and follow-up dates on an application.</p>}
         <div className="space-y-2.5">
           {upcoming.map((it, i) => (
-            <Link key={i} href={it.application_id ? `/applications/${it.application_id}` : `/opportunities/${it.opportunity_id}`} className="block rounded-lg border p-2.5 hover:bg-muted/40">
+            <Link key={i} href={it.application_id ? `/application/?id=${it.application_id}` : `/opportunity/?id=${it.opportunity_id}`} className="block rounded-lg border p-2.5 hover:bg-muted/40">
               <span className={cn("rounded px-1.5 py-0.5 text-[10px] font-medium", KIND_STYLE[it.kind])}>{it.kind.replace("_", "-")}</span>
               <p className="mt-1 line-clamp-1 text-sm font-medium">{it.title}</p>
               <p className="text-xs text-muted-foreground">{it.company_name} · {it.kind === "interview" || it.kind === "assessment" || it.kind === "other" ? formatDateTime(it.date) : formatDate(it.date)}</p>
@@ -344,7 +344,7 @@ function HistoryView() {
           <li key={h.id} className="mb-4 last:mb-0">
             <span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full ring-4 ring-card" style={{ background: statusColor(h.to_status) }} />
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-              <Link href={`/applications/${h.application_id}`} className="font-medium hover:text-primary">{h.job_title}</Link>
+              <Link href={`/application/?id=${h.application_id}`} className="font-medium hover:text-primary">{h.job_title}</Link>
               <span className="text-muted-foreground">at {h.company_name}</span>
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">

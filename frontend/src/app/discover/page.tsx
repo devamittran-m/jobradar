@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { FiltersPanel } from "@/components/opportunities/filters";
 import { OpportunityCard, OpportunityTable } from "@/components/opportunities/opportunity-card";
 import { SearchStatusPanel } from "@/components/opportunities/search-status";
+import { AlsoSearchOn } from "@/components/opportunities/external-search";
 import { ErrorBox, Pagination } from "@/components/shared/page-header";
 import { cn } from "@/lib/utils";
 
@@ -217,6 +218,7 @@ function DiscoverInner() {
             ))}
           </div>
           <SearchStatusPanel run={run} />
+          <AlsoSearchOn query={run.query} location={filters.location} region={filters.region} />
         </div>
       )}
 

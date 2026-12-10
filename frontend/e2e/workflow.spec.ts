@@ -127,3 +127,16 @@ test("manual application can be created", async ({ page }) => {
   await page.getByRole("button", { name: "Add application" }).last().click();
   await expect(page.getByTestId("application-title")).toHaveText("Marketing Intern (manual)");
 });
+
+test("save a job found elsewhere (bookmarklet / share target clip page)", async ({ page }) => {
+  await page.goto("/clip/?title=Growth%20Analyst%20at%20Clipco%20%7C%20LinkedIn&url=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fview%2F123");
+  await expect(page.getByTestId("clip-title")).toHaveValue("Growth Analyst");
+  await expect(page.getByTestId("clip-company")).toHaveValue("Clipco");
+  await page.getByTestId("clip-track").click();
+  await expect(page.getByTestId("application-title")).toHaveText("Growth Analyst");
+  await page.goto("/discover/?q=Data%20Analyst");
+  await expect(page.getByTestId("also-search-on").getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com\/jobs\/search\/\?keywords=Data%20Analyst/);
+  await page.goto("/settings");
+  if (process.env.E2E_MODE !== "server") await expect(page.getByTestId("sync-card")).toBeVisible();
+  await expect(page.getByTestId("bookmarklet").first()).toHaveAttribute("href", /^javascript:/);
+});

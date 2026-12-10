@@ -1,4 +1,4 @@
-name: Scheduled monitoring
+name: Scheduled monitoring (server version)
 
 # Refreshes saved searches (with auto-refresh on) and tracked companies once a day.
 # Needs two repository secrets (Settings → Secrets and variables → Actions):

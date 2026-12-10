@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ArrowLeft, RefreshCw, Radar, Eye, EyeOff, Pencil, Trash2, Globe, Users, Briefcase, Clock } from "lucide-react";
 import { api, del, patch, post, type Application, type Company, type CompanyCheck, type Opportunity, type Page } from "@/lib/api";
@@ -20,10 +20,10 @@ import { StatusBadge } from "@/components/applications/status-badge";
 import { sourceLabel } from "@/lib/constants";
 import { formatDate, formatDateTime, timeAgo } from "@/lib/utils";
 
-export default function CompanyPage() {
-  const { id } = useParams<{ id: string }>();
+function CompanyPageInner() {
+  const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
-  const { data: c, error, loading, reload, setData } = useApi<Company>(`/companies/${id}`);
+  const { data: c, error, loading, reload, setData } = useApi<Company>(id ? `/companies/${id}` : null);
   const [openings, setOpenings] = useState<Page<Opportunity> | null>(null);
   const [saved, setSaved] = useState<Opportunity[]>([]);
   const [apps, setApps] = useState<Application[]>([]);
@@ -163,7 +163,7 @@ export default function CompanyPage() {
           {apps.length ? (
             <div className="divide-y rounded-xl border bg-card">
               {apps.map((a) => (
-                <Link key={a.id} href={`/applications/${a.id}`} className="flex items-center justify-between gap-3 p-3 hover:bg-muted/40">
+                <Link key={a.id} href={`/application/?id=${a.id}`} className="flex items-center justify-between gap-3 p-3 hover:bg-muted/40">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{a.job_title}</p>
                     <p className="text-xs text-muted-foreground">{a.date_applied ? `Applied ${formatDate(a.date_applied)}` : `Added ${formatDate(a.created_at)}`}</p>
@@ -292,3 +292,11 @@ function EditCompanyDialog({ open, onOpenChange, company, onSaved, onDeleted }: 
   );
 }
 
+
+export default function CompanyPage() {
+  return (
+    <Suspense fallback={null}>
+      <CompanyPageInner />
+    </Suspense>
+  );
+}

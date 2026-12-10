@@ -200,6 +200,17 @@ def calendar(start: date, end: date, db: Session = Depends(get_session)):
     return sorted(items, key=lambda i: i.date)
 
 
+@router.get("/applications/history", summary="Timeline of status changes across all applications")
+def history_feed(limit: int = Query(100, ge=1, le=500), db: Session = Depends(get_session)):
+    rows = db.execute(
+        select(ApplicationStatusHistory, Application.job_title, Application.company_name)
+        .join(Application, Application.id == ApplicationStatusHistory.application_id)
+        .order_by(ApplicationStatusHistory.changed_at.desc()).limit(limit)
+    ).all()
+    return [{**HistoryOut.model_validate(h).model_dump(), "application_id": h.application_id, "job_title": t, "company_name": c}
+            for h, t, c in rows]
+
+
 @router.get("/applications/{app_id}", response_model=ApplicationDetail)
 def get_application(app_id: int, db: Session = Depends(get_session)):
     return _detail(db, _get(db, app_id))

@@ -1,0 +1,37 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local data
+backend/jobradar.db
+backend/*.db
+backend/*.db-*
+backend/uploads/
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Tests / tooling
+frontend/test-results/
+frontend/playwright-report/
+coverage/
+.DS_Store
+Thumbs.db
+*.log

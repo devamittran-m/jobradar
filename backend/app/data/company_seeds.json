@@ -1,0 +1,1066 @@
+[
+ {
+  "name": "Airbnb",
+  "platform": "greenhouse",
+  "token": "airbnb",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Stripe",
+  "platform": "greenhouse",
+  "token": "stripe",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Figma",
+  "platform": "greenhouse",
+  "token": "figma",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Dropbox",
+  "platform": "greenhouse",
+  "token": "dropbox",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Discord",
+  "platform": "greenhouse",
+  "token": "discord",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Robinhood",
+  "platform": "greenhouse",
+  "token": "robinhood",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Coinbase",
+  "platform": "greenhouse",
+  "token": "coinbase",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Databricks",
+  "platform": "greenhouse",
+  "token": "databricks",
+  "industry": "Data / Analytics",
+  "india_presence": false
+ },
+ {
+  "name": "GitLab",
+  "platform": "greenhouse",
+  "token": "gitlab",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Instacart",
+  "platform": "greenhouse",
+  "token": "instacart",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Lyft",
+  "platform": "greenhouse",
+  "token": "lyft",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Pinterest",
+  "platform": "greenhouse",
+  "token": "pinterest",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Reddit",
+  "platform": "greenhouse",
+  "token": "reddit",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Twitch",
+  "platform": "greenhouse",
+  "token": "twitch",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Asana",
+  "platform": "greenhouse",
+  "token": "asana",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Airtable",
+  "platform": "greenhouse",
+  "token": "airtable",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Mixpanel",
+  "platform": "greenhouse",
+  "token": "mixpanel",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Okta",
+  "platform": "greenhouse",
+  "token": "okta",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Cloudflare",
+  "platform": "greenhouse",
+  "token": "cloudflare",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Datadog",
+  "platform": "greenhouse",
+  "token": "datadog",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "MongoDB",
+  "platform": "greenhouse",
+  "token": "mongodb",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Elastic",
+  "platform": "greenhouse",
+  "token": "elastic",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Twilio",
+  "platform": "greenhouse",
+  "token": "twilio",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Zscaler",
+  "platform": "greenhouse",
+  "token": "zscaler",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Samsara",
+  "platform": "greenhouse",
+  "token": "samsara",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Brex",
+  "platform": "greenhouse",
+  "token": "brex",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Chime",
+  "platform": "greenhouse",
+  "token": "chime",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Affirm",
+  "platform": "greenhouse",
+  "token": "affirm",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Gusto",
+  "platform": "greenhouse",
+  "token": "gusto",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Flexport",
+  "platform": "greenhouse",
+  "token": "flexport",
+  "industry": "Logistics",
+  "india_presence": false
+ },
+ {
+  "name": "Faire",
+  "platform": "greenhouse",
+  "token": "faire",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "Duolingo",
+  "platform": "greenhouse",
+  "token": "duolingo",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Groww",
+  "platform": "greenhouse",
+  "token": "groww",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "Razorpay",
+  "platform": "greenhouse",
+  "token": "razorpaysoftwareprivatelimited",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "InMobi",
+  "platform": "greenhouse",
+  "token": "inmobi",
+  "industry": "Consumer Internet",
+  "india_presence": true
+ },
+ {
+  "name": "Slice",
+  "platform": "greenhouse",
+  "token": "slice",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "Druva",
+  "platform": "greenhouse",
+  "token": "druva",
+  "industry": "Software / SaaS",
+  "india_presence": true
+ },
+ {
+  "name": "HighRadius",
+  "platform": "greenhouse",
+  "token": "highradius",
+  "industry": "Software / SaaS",
+  "india_presence": true
+ },
+ {
+  "name": "Agoda",
+  "platform": "greenhouse",
+  "token": "agoda",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Canonical",
+  "platform": "greenhouse",
+  "token": "canonical",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Wikimedia Foundation",
+  "platform": "greenhouse",
+  "token": "wikimedia",
+  "industry": "Non-profit",
+  "india_presence": false
+ },
+ {
+  "name": "Mozilla",
+  "platform": "greenhouse",
+  "token": "mozilla",
+  "industry": "Non-profit",
+  "india_presence": false
+ },
+ {
+  "name": "Intercom (Fin)",
+  "platform": "greenhouse",
+  "token": "intercom",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Monzo",
+  "platform": "greenhouse",
+  "token": "monzo",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Deliveroo",
+  "platform": "greenhouse",
+  "token": "deliveroo",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "N26",
+  "platform": "greenhouse",
+  "token": "n26",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Celonis",
+  "platform": "greenhouse",
+  "token": "celonis",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Contentful",
+  "platform": "greenhouse",
+  "token": "contentful",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "GoCardless",
+  "platform": "greenhouse",
+  "token": "gocardless",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Typeform",
+  "platform": "greenhouse",
+  "token": "typeform",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "HelloFresh",
+  "platform": "greenhouse",
+  "token": "hellofresh",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "Anthropic",
+  "platform": "greenhouse",
+  "token": "anthropic",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Scale AI",
+  "platform": "greenhouse",
+  "token": "scaleai",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Vercel",
+  "platform": "greenhouse",
+  "token": "vercel",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Netlify",
+  "platform": "greenhouse",
+  "token": "netlify",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Roblox",
+  "platform": "greenhouse",
+  "token": "roblox",
+  "industry": "Gaming",
+  "india_presence": false
+ },
+ {
+  "name": "Epic Games",
+  "platform": "greenhouse",
+  "token": "epicgames",
+  "industry": "Gaming",
+  "india_presence": false
+ },
+ {
+  "name": "Riot Games",
+  "platform": "greenhouse",
+  "token": "riotgames",
+  "industry": "Gaming",
+  "india_presence": false
+ },
+ {
+  "name": "Squarespace",
+  "platform": "greenhouse",
+  "token": "squarespace",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Peloton",
+  "platform": "greenhouse",
+  "token": "peloton",
+  "industry": "Healthcare",
+  "india_presence": false
+ },
+ {
+  "name": "Oscar Health",
+  "platform": "greenhouse",
+  "token": "oscar",
+  "industry": "Healthcare",
+  "india_presence": false
+ },
+ {
+  "name": "Betterment",
+  "platform": "greenhouse",
+  "token": "betterment",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "SoFi",
+  "platform": "greenhouse",
+  "token": "sofi",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Toast",
+  "platform": "greenhouse",
+  "token": "toast",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Klaviyo",
+  "platform": "greenhouse",
+  "token": "klaviyo",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Braze",
+  "platform": "greenhouse",
+  "token": "braze",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Calendly",
+  "platform": "greenhouse",
+  "token": "calendly",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Sumo Logic",
+  "platform": "greenhouse",
+  "token": "sumologic",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "New Relic",
+  "platform": "greenhouse",
+  "token": "newrelic",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "PagerDuty",
+  "platform": "greenhouse",
+  "token": "pagerduty",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "DoorDash",
+  "platform": "greenhouse",
+  "token": "doordashusa",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Block",
+  "platform": "greenhouse",
+  "token": "block",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Cockroach Labs",
+  "platform": "greenhouse",
+  "token": "cockroachlabs",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Fivetran",
+  "platform": "greenhouse",
+  "token": "fivetran",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Grafana Labs",
+  "platform": "greenhouse",
+  "token": "grafanalabs",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Lattice",
+  "platform": "greenhouse",
+  "token": "lattice",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Carta",
+  "platform": "greenhouse",
+  "token": "carta",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Navan",
+  "platform": "greenhouse",
+  "token": "tripactions",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Blend",
+  "platform": "greenhouse",
+  "token": "blend",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Gemini",
+  "platform": "greenhouse",
+  "token": "gemini",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "BitGo",
+  "platform": "greenhouse",
+  "token": "bitgo",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Waymo",
+  "platform": "greenhouse",
+  "token": "waymo",
+  "industry": "Mobility / Autonomy",
+  "india_presence": false
+ },
+ {
+  "name": "Nuro",
+  "platform": "greenhouse",
+  "token": "nuro",
+  "industry": "Mobility / Autonomy",
+  "india_presence": false
+ },
+ {
+  "name": "Relativity Space",
+  "platform": "greenhouse",
+  "token": "relativity",
+  "industry": "Aerospace",
+  "india_presence": false
+ },
+ {
+  "name": "SpaceX",
+  "platform": "greenhouse",
+  "token": "spacex",
+  "industry": "Aerospace",
+  "india_presence": false
+ },
+ {
+  "name": "Sigma Computing",
+  "platform": "greenhouse",
+  "token": "sigmacomputing",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Starburst",
+  "platform": "greenhouse",
+  "token": "starburst",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Pendo",
+  "platform": "greenhouse",
+  "token": "pendo",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Medium",
+  "platform": "greenhouse",
+  "token": "medium",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Nextdoor",
+  "platform": "greenhouse",
+  "token": "nextdoor",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Calm",
+  "platform": "greenhouse",
+  "token": "calm",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Everlane",
+  "platform": "greenhouse",
+  "token": "everlane",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "Glossier",
+  "platform": "greenhouse",
+  "token": "glossier",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "Stitch Fix",
+  "platform": "greenhouse",
+  "token": "stitchfix",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "OfferUp",
+  "platform": "greenhouse",
+  "token": "offerup",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Palantir",
+  "platform": "lever",
+  "token": "palantir",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Meesho",
+  "platform": "lever",
+  "token": "meesho",
+  "industry": "E-commerce / Retail",
+  "india_presence": true
+ },
+ {
+  "name": "CRED",
+  "platform": "lever",
+  "token": "cred",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "Paytm",
+  "platform": "lever",
+  "token": "paytm",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "FamPay",
+  "platform": "lever",
+  "token": "fampay",
+  "industry": "Fintech",
+  "india_presence": true
+ },
+ {
+  "name": "Wealthfront",
+  "platform": "lever",
+  "token": "wealthfront",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Gopuff",
+  "platform": "lever",
+  "token": "gopuff",
+  "industry": "E-commerce / Retail",
+  "india_presence": false
+ },
+ {
+  "name": "Match Group",
+  "platform": "lever",
+  "token": "matchgroup",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Rover",
+  "platform": "lever",
+  "token": "rover",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Zoox",
+  "platform": "lever",
+  "token": "zoox",
+  "industry": "Mobility / Autonomy",
+  "india_presence": false
+ },
+ {
+  "name": "Nium",
+  "platform": "lever",
+  "token": "nium",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Ninja Van",
+  "platform": "lever",
+  "token": "ninjavan",
+  "industry": "Logistics",
+  "india_presence": false
+ },
+ {
+  "name": "Notion",
+  "platform": "ashby",
+  "token": "notion",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "OpenAI",
+  "platform": "ashby",
+  "token": "openai",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Ramp",
+  "platform": "ashby",
+  "token": "ramp",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Linear",
+  "platform": "ashby",
+  "token": "linear",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Vanta",
+  "platform": "ashby",
+  "token": "vanta",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "PostHog",
+  "platform": "ashby",
+  "token": "posthog",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Supabase",
+  "platform": "ashby",
+  "token": "supabase",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Replit",
+  "platform": "ashby",
+  "token": "replit",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "ClickUp",
+  "platform": "ashby",
+  "token": "clickup",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Cohere",
+  "platform": "ashby",
+  "token": "cohere",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Perplexity",
+  "platform": "ashby",
+  "token": "perplexity",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "ElevenLabs",
+  "platform": "ashby",
+  "token": "elevenlabs",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Runway",
+  "platform": "ashby",
+  "token": "runway",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Harvey",
+  "platform": "ashby",
+  "token": "harvey",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Sierra",
+  "platform": "ashby",
+  "token": "sierra",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Writer",
+  "platform": "ashby",
+  "token": "writer",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Multiverse",
+  "platform": "ashby",
+  "token": "multiverse",
+  "industry": "Non-profit",
+  "india_presence": false
+ },
+ {
+  "name": "Synthesia",
+  "platform": "ashby",
+  "token": "synthesia",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Pleo",
+  "platform": "ashby",
+  "token": "pleo",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Hightouch",
+  "platform": "ashby",
+  "token": "hightouch",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Modal",
+  "platform": "ashby",
+  "token": "modal",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Anyscale",
+  "platform": "ashby",
+  "token": "anyscale",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "LangChain",
+  "platform": "ashby",
+  "token": "langchain",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Pinecone",
+  "platform": "ashby",
+  "token": "pinecone",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ },
+ {
+  "name": "Docker",
+  "platform": "ashby",
+  "token": "docker",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Sentry",
+  "platform": "ashby",
+  "token": "sentry",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Zapier",
+  "platform": "ashby",
+  "token": "zapier",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Lemonade",
+  "platform": "ashby",
+  "token": "lemonade",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Airwallex",
+  "platform": "ashby",
+  "token": "airwallex",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Plaid",
+  "platform": "ashby",
+  "token": "plaid",
+  "industry": "Fintech",
+  "india_presence": false
+ },
+ {
+  "name": "Quora",
+  "platform": "ashby",
+  "token": "quora",
+  "industry": "Consumer Internet",
+  "india_presence": false
+ },
+ {
+  "name": "Miro",
+  "platform": "ashby",
+  "token": "miro",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Atlan",
+  "platform": "ashby",
+  "token": "atlan",
+  "industry": "Software / SaaS",
+  "india_presence": true
+ },
+ {
+  "name": "Freshworks",
+  "platform": "smartrecruiters",
+  "token": "Freshworks",
+  "industry": "Software / SaaS",
+  "india_presence": true
+ },
+ {
+  "name": "Bosch Group",
+  "platform": "smartrecruiters",
+  "token": "BoschGroup",
+  "industry": "Engineering / Manufacturing",
+  "india_presence": false
+ },
+ {
+  "name": "Ubisoft",
+  "platform": "smartrecruiters",
+  "token": "Ubisoft2",
+  "industry": "Gaming",
+  "india_presence": false
+ },
+ {
+  "name": "ServiceNow",
+  "platform": "smartrecruiters",
+  "token": "ServiceNow",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Equinox",
+  "platform": "smartrecruiters",
+  "token": "Equinox",
+  "industry": "Healthcare",
+  "india_presence": false
+ },
+ {
+  "name": "AbbVie",
+  "platform": "smartrecruiters",
+  "token": "AbbVie",
+  "industry": "Healthcare",
+  "india_presence": false
+ },
+ {
+  "name": "Canva",
+  "platform": "smartrecruiters",
+  "token": "Canva",
+  "industry": "Software / SaaS",
+  "india_presence": false
+ },
+ {
+  "name": "Experian",
+  "platform": "smartrecruiters",
+  "token": "Experian",
+  "industry": "Data / Analytics",
+  "india_presence": false
+ },
+ {
+  "name": "NielsenIQ",
+  "platform": "smartrecruiters",
+  "token": "NielsenIQ",
+  "industry": "Data / Analytics",
+  "india_presence": false
+ },
+ {
+  "name": "Continental",
+  "platform": "smartrecruiters",
+  "token": "Continental",
+  "industry": "Engineering / Manufacturing",
+  "india_presence": false
+ },
+ {
+  "name": "Western Digital",
+  "platform": "smartrecruiters",
+  "token": "WesternDigital",
+  "industry": "Engineering / Manufacturing",
+  "india_presence": false
+ },
+ {
+  "name": "Hugging Face",
+  "platform": "workable",
+  "token": "huggingface",
+  "industry": "AI / Machine Learning",
+  "india_presence": false
+ }
+]

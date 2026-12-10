@@ -1,0 +1,34 @@
+name: Scheduled monitoring
+
+# Refreshes saved searches (with auto-refresh on) and tracked companies once a day.
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   JOB_RADAR_API_URL  e.g. https://job-radar-api.onrender.com
+#   JOB_RADAR_CRON_SECRET  the same value as CRON_SECRET on the backend
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 02:17 UTC daily (07:47 IST)
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Skip when not configured
+        id: cfg
+        env:
+          URL: ${{ secrets.JOB_RADAR_API_URL }}
+        run: |
+          if [ -z "$URL" ]; then echo "JOB_RADAR_API_URL secret not set; nothing to do."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Wake the API (free hosts sleep when idle)
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          URL: ${{ secrets.JOB_RADAR_API_URL }}
+        run: curl -fsS --retry 6 --retry-delay 20 --retry-all-errors --max-time 90 "$URL/api/health"
+      - name: Run monitoring
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          URL: ${{ secrets.JOB_RADAR_API_URL }}
+          SECRET: ${{ secrets.JOB_RADAR_CRON_SECRET }}
+        run: |
+          curl -fsS --max-time 900 -X POST -H "X-Cron-Secret: $SECRET" "$URL/api/monitoring/run" | head -c 2000

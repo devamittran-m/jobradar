@@ -24,7 +24,9 @@ def _make_engine(url: str):
             cur.close()
 
         return eng
-    return create_engine(url, pool_pre_ping=True, pool_size=5, max_overflow=5)
+    # prepare_threshold=None keeps psycopg compatible with PgBouncer/Supabase poolers (no server-side prepared statements)
+    return create_engine(url, pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=1800,
+                         connect_args={"prepare_threshold": None})
 
 
 engine = _make_engine(get_settings().database_url)

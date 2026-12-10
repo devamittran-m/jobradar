@@ -41,6 +41,15 @@ def validate_upload(filename: str, data: bytes) -> tuple[str, str]:
     return ext, ALLOWED_TYPES[ext]
 
 
+def _auth_headers() -> dict[str, str]:
+    """Supabase accepts new `sb_secret_...` keys only in the apikey header; legacy service_role JWTs also go in Authorization."""
+    key = get_settings().supabase_service_key or ""
+    headers = {"apikey": key}
+    if key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {key}"
+    return headers
+
+
 def backend_name() -> str:
     return "supabase" if get_settings().supabase_storage_enabled else "local"
 
@@ -51,9 +60,7 @@ def save_file(folder: str, ext: str, data: bytes, content_type: str) -> tuple[st
     path = f"{folder}/{uuid.uuid4().hex}{ext}"
     if s.supabase_storage_enabled:
         url = f"{s.supabase_url.rstrip('/')}/storage/v1/object/{s.supabase_bucket}/{path}"
-        r = httpx.post(url, content=data, headers={"Authorization": f"Bearer {s.supabase_service_key}",
-                                                   "apikey": s.supabase_service_key, "Content-Type": content_type,
-                                                   "x-upsert": "false"}, timeout=60)
+        r = httpx.post(url, content=data, headers={**_auth_headers(), "Content-Type": content_type, "x-upsert": "false"}, timeout=60)
         if r.status_code >= 300:
             raise StorageError(f"Supabase Storage upload failed (HTTP {r.status_code}). Check the bucket '{s.supabase_bucket}' exists.")
         return "supabase", path
@@ -69,7 +76,7 @@ def read_file(backend: str, path: str) -> bytes:
         if not s.supabase_storage_enabled:
             raise StorageError("This file is stored in Supabase but Supabase is not configured.")
         url = f"{s.supabase_url.rstrip('/')}/storage/v1/object/{s.supabase_bucket}/{path}"
-        r = httpx.get(url, headers={"Authorization": f"Bearer {s.supabase_service_key}", "apikey": s.supabase_service_key}, timeout=60)
+        r = httpx.get(url, headers=_auth_headers(), timeout=60)
         if r.status_code >= 300:
             raise StorageError(f"Could not download the file (HTTP {r.status_code}).")
         return r.content
@@ -88,7 +95,7 @@ def delete_file(backend: str, path: str) -> None:
         if backend == "supabase" and s.supabase_storage_enabled:
             httpx.request("DELETE", f"{s.supabase_url.rstrip('/')}/storage/v1/object/{s.supabase_bucket}",
                           json={"prefixes": [path]},
-                          headers={"Authorization": f"Bearer {s.supabase_service_key}", "apikey": s.supabase_service_key}, timeout=30)
+                          headers=_auth_headers(), timeout=30)
         elif backend == "local":
             base = Path(s.upload_dir).resolve()
             target = (base / path).resolve()

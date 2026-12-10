@@ -117,10 +117,10 @@ def monitoring_run(x_cron_secret: str | None = Header(default=None), authorizati
         allowed = True
     if s.app_access_token and token and hmac.compare_digest(token.encode(), s.app_access_token.encode()):
         allowed = True
-    if not s.cron_secret and not s.app_access_token:
-        allowed = True  # local development without any secrets
+    if not s.cron_secret and not s.app_access_token and s.is_sqlite:
+        allowed = True  # local SQLite development without any secrets configured
     if not allowed:
-        raise HTTPException(401, "Valid X-Cron-Secret header (or access token) required.")
+        raise HTTPException(401, "Valid X-Cron-Secret header (or access token) required. Set CRON_SECRET on the server.")
     return run_monitoring_sync(max_companies)
 
 
